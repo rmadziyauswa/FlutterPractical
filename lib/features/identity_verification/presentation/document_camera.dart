@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../../core/models/verification_models.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/utilities/delete_temp_file.dart';
 import '../../../core/widgets/buttons.dart';
 
 class DocumentCameraCapture extends StatefulWidget {
@@ -28,6 +29,7 @@ class _DocumentCameraCaptureState extends State<DocumentCameraCapture>
   String? _error;
   String? _flashNote;
   XFile? _shot;
+  Uint8List? _preview;
   var _flash = false;
   var _session = 0;
 
@@ -111,17 +113,20 @@ class _DocumentCameraCaptureState extends State<DocumentCameraCapture>
     final controller = _controller;
     if (controller == null || !controller.value.isInitialized) return;
     final file = await controller.takePicture();
+    final bytes = await file.readAsBytes();
     if (!mounted) {
       await _delete(file);
       return;
     }
-    setState(() => _shot = file);
+    setState(() {
+      _shot = file;
+      _preview = bytes;
+    });
   }
 
   Future<void> _delete(XFile? file) async {
     if (file == null) return;
-    final ioFile = File(file.path);
-    if (await ioFile.exists()) await ioFile.delete();
+    await deleteTempFile(file.path);
   }
 
   @override
@@ -135,8 +140,9 @@ class _DocumentCameraCaptureState extends State<DocumentCameraCapture>
     }
     final shot = _shot;
     _shot = null;
+    _preview = null;
     if (shot != null) {
-      File(shot.path).delete().catchError((Object _) => File(shot.path));
+      deleteTempFile(shot.path);
     }
     super.dispose();
   }
@@ -150,8 +156,8 @@ class _DocumentCameraCaptureState extends State<DocumentCameraCapture>
         Expanded(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(AppRadius.lg),
-            child: _shot != null
-                ? Image.file(File(_shot!.path), fit: BoxFit.cover)
+            child: _preview != null
+                ? Image.memory(_preview!, fit: BoxFit.cover)
                 : controller != null && controller.value.isInitialized
                 ? Stack(
                     fit: StackFit.expand,
@@ -243,7 +249,10 @@ class _DocumentCameraCaptureState extends State<DocumentCameraCapture>
                   label: 'Retake',
                   onPressed: () async {
                     final shot = _shot;
-                    setState(() => _shot = null);
+                    setState(() {
+                      _shot = null;
+                      _preview = null;
+                    });
                     await _delete(shot);
                   },
                 ),

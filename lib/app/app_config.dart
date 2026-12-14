@@ -5,8 +5,8 @@
 class AppConfig {
   const AppConfig._();
 
-  static const String name = 'NOVA Pay';
-  static const String shortName = 'NOVA';
+  static const String name = 'Kumusha Pay';
+  static const String shortName = 'Kumusha';
   static const String tagline = 'Your money. Your freedom.';
   static const String category = 'Digital banking and mobile payments';
   static const String currencyCode = 'USD';

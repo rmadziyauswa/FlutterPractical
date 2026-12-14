@@ -32,7 +32,7 @@ void main() {
 
   testWidgets('card freeze control updates the card', (tester) async {
     await pumpNova(tester, location: '/cards');
-    expect(find.text('NOVA Virtual Debit'), findsOneWidget);
+    expect(find.text('Kumusha Virtual Debit'), findsOneWidget);
     final freeze = find.byKey(const Key('freeze-card'));
     await tester.scrollUntilVisible(freeze, 400);
     await tester.ensureVisible(freeze);
@@ -78,7 +78,9 @@ void main() {
     await pumpNova(tester, size: const Size(320, 640), textScale: 1.4);
     await tester.pump();
     expect(tester.takeException(), isNull);
-    await tester.scrollUntilVisible(find.text('Recent activity'), 200);
+    await tester.scrollUntilVisible(find.text('Identity'), 200);
+    expect(find.text('Recent activity'), findsNothing);
+    expect(find.text('Activity'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

@@ -169,7 +169,7 @@ class _Preview extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                'Contactless payments in this demo are a preview. The card ending ${card.last4} stays inside NOVA Pay.',
+                'Contactless payments in this demo are a preview. The card ending ${card.last4} stays inside ${AppConfig.name}.',
                 style: Theme.of(
                   context,
                 ).textTheme.bodyLarge?.copyWith(color: colors.textSecondary),
@@ -409,7 +409,7 @@ class _Outcome extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'The card ending ${record!.cardLast4} was added only to the simulated ${provider.walletName} inside NOVA Pay.',
+            'The card ending ${record!.cardLast4} was added only to the simulated ${provider.walletName} inside ${AppConfig.name}.',
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.lg),

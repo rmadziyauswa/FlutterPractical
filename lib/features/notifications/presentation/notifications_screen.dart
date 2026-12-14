@@ -44,12 +44,7 @@ class NotificationsScreen extends ConsumerWidget {
                           .read(notificationRepositoryProvider)
                           .markRead(item.id);
                       if (!context.mounted) return;
-                      const shellRoutes = {
-                        '/dashboard',
-                        '/cards',
-                        '/activity',
-                        '/profile',
-                      };
+                      const shellRoutes = {'/dashboard', '/cards', '/profile'};
                       if (shellRoutes.contains(item.route)) {
                         context.go(item.route);
                       } else {

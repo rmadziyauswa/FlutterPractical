@@ -24,5 +24,5 @@ String demoDeviceLabel(TargetPlatform platform) {
     TargetPlatform.android => 'Android',
     _ => 'Preview',
   };
-  return 'NOVA demo device · $system';
+  return 'Kumusha Pay demo device · $system';
 }

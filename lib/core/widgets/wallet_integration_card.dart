@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/app_config.dart';
 import '../models/wallet_models.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -71,7 +72,7 @@ class WalletIntegrationCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           Text(
             provisioned
-                ? 'This virtual card is linked inside NOVA Pay’s simulated ${provider.walletName}. It was not added to the operating system wallet.'
+                ? 'This virtual card is linked inside ${AppConfig.name}’s simulated ${provider.walletName}. It was not added to the operating system wallet.'
                 : 'Add the virtual card to a simulated ${provider.walletName} to preview contactless setup. No real card is provisioned.',
             style: Theme.of(
               context,

@@ -6,7 +6,7 @@ import 'finance_models.dart';
 import 'verification_models.dart';
 import 'wallet_models.dart';
 
-const int kStateSchemaVersion = 1;
+const int kStateSchemaVersion = 2;
 
 enum NovaThemePreference { system, light, dark }
 

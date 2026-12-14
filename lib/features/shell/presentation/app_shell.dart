@@ -15,7 +15,6 @@ class AppShell extends StatelessWidget {
     const items = [
       (Icons.home_outlined, Icons.home_rounded, 'Home'),
       (Icons.credit_card_outlined, Icons.credit_card, 'Cards'),
-      (Icons.receipt_long_outlined, Icons.receipt_long, 'Activity'),
       (Icons.person_outline, Icons.person, 'Profile'),
     ];
     return Scaffold(

@@ -80,16 +80,6 @@ class DemoSettingsScreen extends ConsumerWidget {
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Preview empty activity'),
-            subtitle: const Text(
-              'Hides the transaction list and chart. The balance stays.',
-            ),
-            value: demo.hideTransactions,
-            onChanged: (value) =>
-                update(demo.copyWith(hideTransactions: value)),
-          ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
             title: const Text('Randomize the next outcome'),
             subtitle: const Text(
               'Off by default. When on, the next wallet or verification attempt uses a seeded outcome instead of the selected success path.',

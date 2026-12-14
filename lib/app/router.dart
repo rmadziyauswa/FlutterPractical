@@ -12,8 +12,6 @@ import '../features/onboarding/presentation/splash_screen.dart';
 import '../features/profile/presentation/profile_pages.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/shell/presentation/app_shell.dart';
-import '../features/transactions/presentation/activity_screen.dart';
-import '../features/transactions/presentation/transaction_detail_screen.dart';
 import '../features/wallet/presentation/wallet_flow_screen.dart';
 import 'app_controller.dart';
 import 'providers.dart';
@@ -65,25 +63,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/activity',
-                builder: (context, state) => const ActivityScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
                 path: '/profile',
                 builder: (context, state) => const ProfileScreen(),
               ),
             ],
           ),
         ],
-      ),
-      GoRoute(
-        path: '/activity/:id',
-        builder: (context, state) =>
-            TransactionDetailScreen(id: state.pathParameters['id']!),
       ),
       GoRoute(
         path: '/notifications',

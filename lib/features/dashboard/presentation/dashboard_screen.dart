@@ -14,7 +14,6 @@ import '../../../core/utilities/money.dart';
 import '../../../core/widgets/balance_display.dart';
 import '../../../core/widgets/demo_mode_indicator.dart';
 import '../../../core/widgets/spending_chart.dart';
-import '../../../core/widgets/transaction_list_tile.dart';
 import '../../../core/widgets/virtual_debit_card.dart';
 import '../../../core/widgets/wallet_integration_card.dart';
 import '../../../domain/ledger.dart';
@@ -35,15 +34,13 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     final state = ref.watch(appControllerProvider);
     final now = ref.watch(clockProvider)();
     final summary = AccountSummary.compute(state, now);
-    final colors = context.nova;
     final width = MediaQuery.sizeOf(context).width;
     final wide = width >= 720;
     final provider = resolveWalletProvider(
       state.demo.walletPreview,
       Theme.of(context).platform,
     );
-    final recent = state.visibleTransactions.take(5).toList();
-    final report = Ledger.report(state.visibleTransactions, now, _range);
+    final report = Ledger.report(state.transactions, now, _range);
     final verification = state.verification;
 
     final header = _Header(
@@ -127,44 +124,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             date: verification.verifiedAt,
             onPressed: () => context.push('/verify'),
           ),
-          const SizedBox(height: AppSpacing.xl),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Recent activity',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-              ),
-              TextButton(
-                onPressed: () => context.go('/activity'),
-                child: const Text('View all'),
-              ),
-            ],
-          ),
-          if (state.demo.hideTransactions)
-            Text(
-              'Transaction history is hidden by the demo preview.',
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(color: colors.textSecondary),
-            )
-          else if (recent.isEmpty)
-            Text(
-              'No transactions yet.',
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(color: colors.textSecondary),
-            )
-          else
-            for (final transaction in recent)
-              TransactionListTile(
-                transaction: transaction,
-                onTap: () => context.push('/activity/${transaction.id}'),
-              ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.lg),
           Text(
             AppConfig.financialDisclaimer,
             style: Theme.of(context).textTheme.bodySmall,

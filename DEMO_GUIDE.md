@@ -1,10 +1,10 @@
 # Demo guide
 
-NOVA Pay opens on a splash screen, then onboarding on the first launch. After that it opens the dashboard for Alex Morgan. A **DEMO** pill stays in the header. Every balance and card is fictional.
+Kumusha Pay opens on a splash screen, then onboarding on the first launch. After that it opens the dashboard for Alex Morgan. A **DEMO** pill stays in the header. Every balance and card is fictional.
 
 Default customer:
 
-- Alex Morgan, demo id `NOVA-DEMO-10482`
+- Alex Morgan, demo id `KUMUSHA-DEMO-10482`
 - Available balance `$12,480.50`
 - Virtual debit card ending 4829, expires 09/28
 - Identity not started, wallet not linked
@@ -22,7 +22,7 @@ Change outcomes in **Profile → Demo settings**. Ordinary use does not fail at 
 7. Accept the facial-check consent and choose **Simulate facial check** if you are on a simulator. On a phone you can use the camera instead.
 8. When the result says **Identity verified (Demo)**, note whether the copy says the simulator or the camera was used.
 9. Add the card to the simulated Apple Wallet or Google Wallet. Accept the demonstration terms.
-10. Confirm the success copy: the card was added only inside NOVA Pay.
+10. Confirm the success copy: the card was added only inside Kumusha Pay.
 11. Remove it from Cards, then add it again. A second add while it is still linked does not create a duplicate.
 
 ## Wallet failures
@@ -76,7 +76,6 @@ The simulation banner must stay visible. Do not describe that result as a camera
 
 ## Other controls
 
-- **Preview empty activity** hides transactions and the chart. The balance stays. Turn it off to restore the history.
 - **Seed notifications** adds one sample of each notice if it is missing.
 - **Replay onboarding** shows the intro again.
 - **Reset demonstration data** restores the seeded account after confirmation. Onboarding stays complete so you remain in the app.

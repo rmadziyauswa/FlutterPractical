@@ -1,6 +1,6 @@
 # Architecture
 
-NOVA Pay is a single Flutter app. Features talk to repositories. Repositories talk to mock services and one persisted app state. Widgets do not calculate balances, decide wallet eligibility, or advance verification steps.
+Kumusha Pay is a single Flutter app. Features talk to repositories. Repositories talk to mock services and one persisted app state. Widgets do not calculate balances, decide wallet eligibility, or advance verification steps.
 
 ## Layout
 
@@ -13,7 +13,7 @@ lib/
   features/       screens for each product area
 ```
 
-`AppController` is the single source of truth. It implements `AppStateStore`. Every repository commits a new `PersistedState`, which is saved as one JSON document in shared preferences under schema version 1. If the JSON is corrupt or the schema version does not match, the app restores the seeded demonstration.
+`AppController` is the single source of truth. It implements `AppStateStore`. Every repository commits a new `PersistedState`, which is saved as one JSON document in shared preferences under schema version 2. If the JSON is corrupt or the schema version does not match, the app restores the seeded demonstration.
 
 The clock, storage, and initial state are Riverpod providers overridden in `main.dart` and in tests. Replacing a mock service later means overriding `walletProvisioningServiceProvider` or `identityVerificationServiceProvider`.
 
@@ -33,7 +33,7 @@ Eligibility blocks the flow when the card is frozen, identity is not verified, t
 
 Cancellation increments a token so a late mock response cannot commit a record. If a record was saved and the user had already cancelled, it is removed.
 
-The wallet shown depends on `defaultTargetPlatform`, unless Demo settings overrides it to Apple Wallet or Google Wallet. The screens are original NOVA simulations. They do not present official wallet badges or call PassKit or the Google Pay issuer APIs.
+The wallet shown depends on `defaultTargetPlatform`, unless Demo settings overrides it to Apple Wallet or Google Wallet. The screens are original Kumusha Pay simulations. They do not present official wallet badges or call PassKit or the Google Pay issuer APIs.
 
 ## Identity verification
 

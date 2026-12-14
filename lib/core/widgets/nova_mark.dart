@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/app_config.dart';
 import '../theme/app_colors.dart';
 
 class NovaMark extends StatelessWidget {
@@ -12,7 +13,7 @@ class NovaMark extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.nova;
     return Semantics(
-      label: 'NOVA',
+      label: AppConfig.name,
       excludeSemantics: true,
       child: CustomPaint(
         size: Size.square(size),
@@ -52,12 +53,18 @@ class _NovaMarkPainter extends CustomPainter {
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
-    final inset = size.width * 0.28;
+    final left = size.width * 0.28;
+    final right = size.width * 0.74;
+    final top = size.height * 0.22;
+    final bottom = size.height * 0.78;
+    final midY = size.height * 0.5;
     final path = Path()
-      ..moveTo(inset, size.height - inset)
-      ..lineTo(inset, inset)
-      ..lineTo(size.width - inset, size.height - inset)
-      ..lineTo(size.width - inset, inset);
+      ..moveTo(left, top)
+      ..lineTo(left, bottom)
+      ..moveTo(left, midY)
+      ..lineTo(right, top)
+      ..moveTo(left, midY)
+      ..lineTo(right, bottom);
     canvas.drawPath(path, paint);
     canvas.drawCircle(
       Offset(size.width * 0.78, size.height * 0.22),

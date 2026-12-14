@@ -234,7 +234,7 @@ class VerificationMachine {
     ProcessingFinished event,
   ) {
     _expect(current, VerificationStatus.processing);
-    final reference = 'NOVA-KYC-DEMO-48291';
+    final reference = 'KUMUSHA-KYC-DEMO-48291';
     return switch (event.scenario) {
       VerificationScenario.pendingReview => current.copyWith(
         status: VerificationStatus.pendingReview,
@@ -280,7 +280,7 @@ class VerificationMachine {
         status: VerificationStatus.verified,
         verifiedAt: event.now,
         clearPending: true,
-        reference: current.reference ?? 'NOVA-KYC-DEMO-48291',
+        reference: current.reference ?? 'KUMUSHA-KYC-DEMO-48291',
       );
     }
     return current;

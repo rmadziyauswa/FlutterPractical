@@ -147,7 +147,7 @@ class AboutScreen extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           Text(
-            'NOVA Pay is an offline demonstration. It does not connect to a bank, card network, Apple Pay, Google Pay, or an identity provider.',
+            '${AppConfig.name} is an offline demonstration. It does not connect to a bank, card network, Apple Pay, Google Pay, or an identity provider.',
             style: Theme.of(context).textTheme.bodyLarge,
           ),
           const SizedBox(height: AppSpacing.md),

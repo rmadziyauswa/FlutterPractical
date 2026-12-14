@@ -21,7 +21,9 @@ class SharedPrefsStorage implements LocalStorageService {
       return PersistedState.decode(raw);
     } on Object catch (error) {
       if (kDebugMode) {
-        debugPrint('NOVA Pay restored seeded demo data after a storage error.');
+        debugPrint(
+          'Kumusha Pay restored seeded demo data after a storage error.',
+        );
         debugPrint('$error');
       }
       return buildSeed();

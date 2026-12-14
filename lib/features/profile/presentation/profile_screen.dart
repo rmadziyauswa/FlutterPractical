@@ -98,7 +98,7 @@ class ProfileScreen extends ConsumerWidget {
             _tile(
               context,
               Icons.info_outline,
-              'About ${AppConfig.shortName}',
+              'About ${AppConfig.name}',
               '/profile/about',
             ),
             _tile(context, Icons.tune, 'Demo settings', '/profile/demo'),

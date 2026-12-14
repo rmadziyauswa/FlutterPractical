@@ -7,7 +7,6 @@ import '../data/repositories/account_repository.dart';
 import '../data/repositories/card_repository.dart';
 import '../data/repositories/notification_repository.dart';
 import '../data/repositories/settings_repository.dart';
-import '../data/repositories/transaction_repository.dart';
 import '../data/repositories/verification_repository.dart';
 import '../data/repositories/wallet_repository.dart';
 import 'app_controller.dart';
@@ -44,10 +43,6 @@ final cardRepositoryProvider = Provider<CardRepository>((ref) {
     ref.watch(appControllerProvider.notifier),
     ref.watch(clockProvider),
   );
-});
-
-final transactionRepositoryProvider = Provider<TransactionRepository>((ref) {
-  return TransactionRepositoryImpl(ref.watch(appControllerProvider.notifier));
 });
 
 final walletRepositoryProvider = Provider<WalletRepository>((ref) {

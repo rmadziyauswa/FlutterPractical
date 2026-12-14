@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/app_config.dart';
 import '../models/finance_models.dart';
 import '../theme/app_spacing.dart';
 import '../utilities/formatters.dart';
@@ -22,7 +23,7 @@ class VirtualDebitCard extends StatelessWidget {
     return Semantics(
       button: onTap != null,
       label:
-          'NOVA virtual debit card ending ${card.last4}. ${frozen ? 'Frozen.' : 'Active.'} Expires ${formatExpiry(card.expiryMonth, card.expiryYear)}.',
+          '${AppConfig.name} virtual debit card ending ${card.last4}. ${frozen ? 'Frozen.' : 'Active.'} Expires ${formatExpiry(card.expiryMonth, card.expiryYear)}.',
       child: Material(
         color: Colors.transparent,
         child: InkWell(
@@ -76,13 +77,13 @@ class VirtualDebitCard extends StatelessWidget {
                               children: [
                                 Row(
                                   children: [
-                                    const Text(
-                                      'NOVA',
-                                      style: TextStyle(
+                                    Text(
+                                      AppConfig.name.toUpperCase(),
+                                      style: const TextStyle(
                                         color: Colors.white,
                                         fontWeight: FontWeight.w700,
-                                        letterSpacing: 1.4,
-                                        fontSize: 16,
+                                        letterSpacing: 1.2,
+                                        fontSize: 15,
                                       ),
                                     ),
                                     const Spacer(),

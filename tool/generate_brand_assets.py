@@ -1,4 +1,4 @@
-"""Generate the NOVA Pay app icon without third-party image libraries."""
+"""Generate the Kumusha Pay app icon without third-party image libraries."""
 
 import struct
 import zlib

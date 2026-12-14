@@ -67,7 +67,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                 const NovaMark(size: 84, onDark: true),
                 const SizedBox(height: 20),
                 Text(
-                  AppConfig.shortName,
+                  AppConfig.name,
                   style: Theme.of(
                     context,
                   ).textTheme.headlineMedium?.copyWith(color: Colors.white),

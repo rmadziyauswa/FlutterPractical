@@ -32,7 +32,7 @@ PersistedState buildSeed({DateTime? now, bool onboardingComplete = false}) {
       occurredAt: at,
       currencyCode: 'USD',
       paymentMethod: _paymentMethod,
-      reference: 'NOVA-TX-DEMO-${id.toUpperCase()}',
+      reference: 'KUMUSHA-TX-DEMO-${id.toUpperCase()}',
     );
     transactions.add(transaction);
     return transaction;
@@ -224,12 +224,12 @@ PersistedState buildSeed({DateTime? now, bool onboardingComplete = false}) {
     schemaVersion: kStateSchemaVersion,
     onboardingComplete: onboardingComplete,
     customer: CustomerProfile(
-      id: 'NOVA-DEMO-10482',
+      id: 'KUMUSHA-DEMO-10482',
       firstName: 'Alex',
       lastName: 'Morgan',
       dateOfBirth: DateTime.utc(1994, 5, 14),
       createdAt: DateTime.utc(2024, 3, 12, 9),
-      email: 'alex.morgan@demo.novapay.example',
+      email: 'alex.morgan@demo.kumushapay.example',
       phone: '+1 (206) 555-0148',
       address: '184 Harbor Street, Apt 6, Seattle, WA 98101',
     ),
@@ -248,7 +248,7 @@ PersistedState buildSeed({DateTime? now, bool onboardingComplete = false}) {
       status: CardStatus.active,
       dailyLimitMinor: 150000,
       issuedAt: DateTime.utc(2024, 3, 12, 9),
-      productName: 'NOVA Virtual Debit',
+      productName: 'Kumusha Virtual Debit',
     ),
     transactions: transactions,
     wallet: null,
@@ -257,7 +257,7 @@ PersistedState buildSeed({DateTime? now, bool onboardingComplete = false}) {
       AppNotification(
         id: 'ntf-welcome',
         type: AppNotificationType.welcome,
-        title: 'Welcome to NOVA Pay',
+        title: 'Welcome to Kumusha Pay',
         body:
             'This is a demonstration account. No real money is held or moved.',
         createdAt: clock.subtract(const Duration(days: 1, hours: 2)),

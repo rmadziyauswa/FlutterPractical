@@ -1,3 +1,4 @@
+import '../../app/app_config.dart';
 import '../../core/errors/app_exception.dart';
 import '../../core/models/app_notification.dart';
 import '../../core/models/finance_models.dart';
@@ -32,8 +33,8 @@ class CardRepositoryImpl implements CardRepository {
           : AppNotificationType.cardUnfrozen,
       title: frozen ? 'Card frozen' : 'Card unfrozen',
       body: frozen
-          ? 'Your NOVA virtual debit card is frozen for this demonstration. Simulated wallet provisioning is paused.'
-          : 'Your NOVA virtual debit card is active again in this demonstration.',
+          ? 'Your ${AppConfig.name} virtual debit card is frozen for this demonstration. Simulated wallet provisioning is paused.'
+          : 'Your ${AppConfig.name} virtual debit card is active again in this demonstration.',
       route: '/cards',
     );
     await _store.commit(

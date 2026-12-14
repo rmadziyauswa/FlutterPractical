@@ -1,17 +1,17 @@
-# NOVA Pay
+# Kumusha Pay
 
-NOVA Pay is an offline demonstration of a digital bank, a virtual debit card, and identity verification. The tagline is **Your money. Your freedom.**
+Kumusha Pay is an offline demonstration of a digital bank, a virtual debit card, and identity verification. The tagline is **Your money. Your freedom.**
 
 Nothing in this app moves real money, talks to a bank, or performs regulated identity verification. Balances, cards, wallet provisioning, and verification decisions are local simulations. The camera, when you choose to use it, only demonstrates facial movement on the device.
 
 ## Features
 
-- Dashboard with a seeded account, animated balance, spending chart, and recent activity
+- Dashboard with a seeded account, animated balance, and spending chart
 - Virtual debit card ending in 4829, with freeze, unfreeze, and a fictional daily limit
 - Simulated Apple Wallet and Google Wallet provisioning, including failure and retry states
 - Sample-document identity check and an on-device facial movement demonstration
 - A clearly labelled camera simulation for simulators, emulators, and tests
-- Activity search and filters, in-app notifications, light and dark themes
+- In-app notifications, light and dark themes
 - A demo control centre for every major success and failure path
 - Local persistence that survives restart, and a reset back to the seeded account
 

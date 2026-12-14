@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:camera/camera.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,7 +14,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../domain/challenge_sequence.dart';
 import '../../../domain/liveness_machine.dart';
 import '../../../domain/simulated_observations.dart';
-import '../data/mlkit_face_detection_service.dart';
+import '../data/face_detector.dart';
 
 class LivenessStage extends ConsumerStatefulWidget {
   const LivenessStage({
@@ -127,6 +127,15 @@ class _LivenessStageState extends ConsumerState<LivenessStage>
   }
 
   Future<void> _startCamera() async {
+    if (kIsWeb) {
+      if (mounted) {
+        setState(() {
+          _cameraError =
+              'On-device face detection runs on iOS and Android. Use the simulated facial check in this browser.';
+        });
+      }
+      return;
+    }
     final token = ++_token;
     try {
       final cameras = await availableCameras();
@@ -146,7 +155,7 @@ class _LivenessStageState extends ConsumerState<LivenessStage>
         front,
         ResolutionPreset.medium,
         enableAudio: false,
-        imageFormatGroup: Platform.isAndroid
+        imageFormatGroup: defaultTargetPlatform == TargetPlatform.android
             ? ImageFormatGroup.nv21
             : ImageFormatGroup.bgra8888,
       );
