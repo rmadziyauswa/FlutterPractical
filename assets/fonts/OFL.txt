@@ -1,0 +1,4 @@
+Inter is licensed under the SIL Open Font License, Version 1.1.
+Copyright 2024 The Inter Project Authors.
+The full license text is included with the Inter font distribution.
+This application bundles Inter for offline use and does not download fonts at runtime.

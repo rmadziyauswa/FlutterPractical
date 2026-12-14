@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="404" viewBox="0 0 640 404">
+  <rect width="640" height="404" rx="28" fill="#1C2639"/>
+  <text x="40" y="72" fill="#F59E0B" font-size="32" font-family="sans-serif" font-weight="700">DEMO / NOT VALID</text>
+  <text x="40" y="210" fill="#FFFFFF" font-size="26" font-family="sans-serif">Sample driver's licence</text>
+  <text x="40" y="260" fill="#FFFFFF" font-size="20" font-family="sans-serif">Alex Morgan</text>
+  <text x="40" y="350" fill="#E4E7EC" font-size="16" font-family="sans-serif">Not a government document</text>
+</svg>
